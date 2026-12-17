@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+<title>THE LAST KEY — เกมไล่ล่า 3 นาที</title>
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+<div id="game-wrap">
+  <canvas id="game"></canvas>
+  <div id="vignette"></div>
+  <div id="danger-flash"></div>
+  <div id="win-flash"></div>
+
+  <div id="hud" class="hidden">
+    <div class="hud-top">
+      <div class="hud-block">
+        <div class="label">เวลาเหลือ</div>
+        <div id="timer" class="timer">03:00</div>
+      </div>
+      <div class="hud-center">
+        <div id="objective" class="objective">ตามหากุญแจให้เจอ</div>
+        <div id="hint" class="hint">A / D หรือ ← / → เดิน · Space กระโดด · Shift วิ่ง</div>
+        <div id="toast" class="toast"></div>
+      </div>
+      <div class="hud-block right">
+        <div class="label">มอนสเตอร์</div>
+        <div class="monster-count"><span id="monster-count">0</span></div>
+      </div>
+    </div>
+    <div class="hud-bottom">
+      <div class="stamina-wrap">
+        <div class="stamina-label">STAMINA</div>
+        <div class="stamina-bar"><div id="stamina-fill"></div></div>
+      </div>
+      <div id="key-state" class="key-state">กุญแจ: ยังไม่พบ</div>
+      <button id="mute-btn" class="icon-btn" title="เปิด/ปิดเสียง" aria-label="เปิด/ปิดเสียง">🔊</button>
+    </div>
+  </div>
+
+  <div id="touch-controls" class="hidden">
+    <div class="touch-left">
+      <button id="btn-left" class="tbtn" aria-label="ซ้าย">◀</button>
+      <button id="btn-right" class="tbtn" aria-label="ขวา">▶</button>
+    </div>
+    <div class="touch-right">
+      <button id="btn-sprint" class="tbtn small">วิ่ง</button>
+      <button id="btn-jump" class="tbtn jump">กระโดด</button>
+    </div>
+  </div>
+
+  <div id="start-screen" class="screen">
+    <div class="panel start-panel">
+      <div class="kicker">HTML5 CHASE DEMO</div>
+      <h1 class="title">THE LAST KEY</h1>
+      <div class="tagline">กุญแจดอกสุดท้าย</div>
+      <p class="desc">
+        คุณติดอยู่ในคฤหาสน์ร้าง มีเวลา <b>3 นาที</b> ให้ไต่ขึ้นไปคว้ากุญแจในห้องต้องห้ามทางปีกขวา
+        แล้ววิ่งกลับมาที่ประตูทางออก — แต่ทุกวินาทีที่ผ่านไป ความมืดจะส่ง
+        “พวกมัน” ออกมาล่าคุณมากขึ้น และเร็วขึ้นเรื่อยๆ
+      </p>
+      <div class="controls">
+        <div class="ctrl"><b>A / D หรือ ← / →</b>เดิน</div>
+        <div class="ctrl"><b>SPACE / W / ↑</b>กระโดด (กดค้างกระโดดสูง)</div>
+        <div class="ctrl"><b>SHIFT</b>วิ่ง (ใช้ stamina)</div>
+        <div class="ctrl"><b>ESC</b>หยุดพัก</div>
+      </div>
+      <button id="start-btn" class="btn primary">เริ่มเกม</button>
+      <p class="footnote">แนะนำให้ใส่หูฟัง · Prototype ที่ใช้ Canvas 2D ล้วน ไม่มีไฟล์ภาพหรือเสียงภายนอก</p>
+    </div>
+  </div>
+
+  <div id="pause-screen" class="screen hidden">
+    <div class="panel">
+      <div class="kicker">PAUSED</div>
+      <h2 class="title small">หยุดพัก</h2>
+      <p class="desc">หายใจลึกๆ ... พวกมันยังรออยู่ข้างนอก</p>
+      <button id="resume-btn" class="btn primary">เล่นต่อ</button>
+      <button id="restart-pause-btn" class="btn ghost">เริ่มใหม่</button>
+      <button id="menu-pause-btn" class="btn ghost">กลับหน้าแรก</button>
+    </div>
+  </div>
+
+  <div id="end-screen" class="screen hidden">
+    <div class="panel">
+      <div id="end-kicker" class="kicker">GAME OVER</div>
+      <h2 id="end-title" class="title small">ถูกจับกิน</h2>
+      <p id="end-desc" class="desc"></p>
+      <div class="stats">
+        <div><span id="stat-time">00:00</span><small>เวลาที่รอด</small></div>
+        <div><span id="stat-monsters">0</span><small>มอนสเตอร์ที่ถูกปลุก</small></div>
+      </div>
+      <button id="restart-btn" class="btn primary">เล่นอีกครั้ง</button>
+      <button id="menu-btn" class="btn ghost">กลับหน้าแรก</button>
+    </div>
+  </div>
+</div>
+<script src="game.js"></script>
+</body>
+</html>
